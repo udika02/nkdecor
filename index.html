@@ -1,0 +1,629 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NK Decor | Home Furnishing</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Announcement Bar -->
+<div class="top-bar">
+    Welcome to NK Decor | Make Your Home Beautiful
+</div>
+
+<!-- Navbar -->
+<header>
+    <div class="logo">
+        <a href="#home">
+            <img src="./image/nk_decor.png" alt="NK Decor Logo">
+        </a>
+    </div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</header>
+
+
+<!-- HERO IMAGE SLIDER -->
+<section class="hero-slider" id="home">
+
+    <div class="hero-slide active">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1800"
+             alt="Beautiful Home Decor">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p class="subtitle">WELCOME TO NK DECOR</p>
+            <h1>Make Your Home<br>Beautiful & Cozy</h1>
+            <p>Discover premium bedsheets, blankets and home furnishing collections.</p>
+            <a href="#categories" class="btn">EXPLORE COLLECTION</a>
+        </div>
+    </div>
+
+    <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1800"
+             alt="Luxury Bedroom">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p class="subtitle">LUXURY BEDDING COLLECTION</p>
+            <h1>Comfort Meets<br>Elegance</h1>
+            <p>Transform your bedroom with our premium bedsheet collection.</p>
+            <a href="#products" class="btn">SHOP NOW</a>
+        </div>
+    </div>
+
+    <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1800"
+             alt="Luxury Sofa">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p class="subtitle">STYLE YOUR LIVING SPACE</p>
+            <h1>Beautiful Spaces<br>Beautiful Living</h1>
+            <p>Explore elegant sofa covers and home furnishing products.</p>
+            <a href="#products" class="btn">EXPLORE NOW</a>
+        </div>
+    </div>
+
+    <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=1800"
+             alt="Elegant Home Interior">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p class="subtitle">PREMIUM HOME COLLECTION</p>
+            <h1>Give Your Home<br>A New Look</h1>
+            <p>Discover beautiful designs for every corner of your home.</p>
+            <a href="#categories" class="btn">DISCOVER MORE</a>
+        </div>
+    </div>
+
+    <button class="slider-arrow prev" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="slider-arrow next" onclick="changeSlide(1)">&#10095;</button>
+
+    <div class="slider-dots">
+        <span class="dot active" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+
+    <p class="section-subtitle">EXPLORE OUR COLLECTION</p>
+    <h2>Shop By Category</h2>
+
+    <div class="category-container">
+
+       
+
+        <div class="category-card"
+             onclick="filterProducts('towel', document.querySelector('.filter[data-category=towel]'))">
+            <img src="https://images.unsplash.com/photo-1600369672770-985fd30004eb?w=600" alt="Towels">
+            <h3>Towels</h3>
+            <a href="#products">Explore →</a>
+        </div>
+
+        <div class="category-card"
+             onclick="filterProducts('winter-bedsheet', document.querySelector('.filter[data-category=winter-bedsheet]'))">
+            <img src="https://images.unsplash.com/photo-1600369672770-985fd30004eb?w=600" alt="Winter Bedsheets">
+            <h3>Winter Bedsheets</h3>
+            <a href="#products">Explore →</a>
+        </div>
+
+        <!-- CUSHION COVERS CATEGORY -->
+        <div class="category-card"
+             onclick="filterProducts('cushion-cover', document.querySelector('.filter[data-category=cushion-cover]'))">
+            <img src="https://lushlyf.co/cdn/shop/files/Lushlyf-Modern-Geometric-Tufted-Cushion-img36.png?v=1726343179" alt="Cushion Covers">
+            <h3>Cushion Covers</h3>
+            <a href="#products">Explore →</a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PRODUCTS -->
+<section class="section products-section" id="products">
+
+    <p class="section-subtitle">OUR BEST COLLECTION</p>
+    <h2>Explore Our Products</h2>
+
+    <div class="filter-buttons">
+        
+        <button class="filter" data-category="towel" onclick="filterProducts('towel',this)">Towels</button>
+       
+       
+       <button class="filter" data-category="winter-bedsheet" onclick="filterProducts('winter-bedsheet',this)">
+    Winter Bedsheets
+</button>
+        <button class="filter" data-category="cushion-cover" onclick="filterProducts('cushion-cover',this)">
+            Cushion Covers
+        </button>
+    </div>
+
+    <div class="product-container">
+
+        <!-- BEDSHEETS -->
+        
+
+
+        <!-- TOWELS -->
+        <div class="product-card" data-category="towel">
+            <img src="./image/Towel/towel1.png" alt="Cotton Towels">
+            <h3>Soft Cotton Towel</h3>
+            <p>Premium Cream & Black Floral Printed Towel</p>
+            <div class="product-price"><span class="price">₹550</span></div>
+            <button onclick="orderProduct('Soft Cotton Towels')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="towel">
+            <img src="./image/Towel/towel2.png" alt="Bath Towels">
+            <h3>Luxury Bath Towel</h3>
+            <p>Grey Floral Print Luxury Towel</p>
+            <div class="product-price"><span class="price">₹550</span></div>
+            <button onclick="orderProduct('Luxury Bath Towels')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="towel">
+            <img src="./image/Towel/towel3.png" alt="Hand Towels">
+            <h3>Premium Towel</h3>
+            <p>Blue Floral Luxury Towel</p>
+            <div class="product-price"><span class="price">₹550</span></div>
+            <button onclick="orderProduct('Premium Hand Towels')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="towel">
+            <img src="./image/Towel/towel4.png" alt="White Towels">
+            <h3>Luxury Towel</h3>
+            <p>Cream & Brown Checkered Luxury Towel</p>
+            <div class="product-price"><span class="price">₹550</span></div>
+            <button onclick="orderProduct('White Luxury Towels')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="towel">
+            <img src="./image/Towel/towel5.png" alt="Towel Set">
+            <h3>Premium Towel</h3>
+            <p>White & Black Floral Luxury Towel</p>
+            <div class="product-price"><span class="price">₹550</span></div>
+            <button onclick="orderProduct('Premium Towel Set')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="towel">
+            <img src="./image/Towel/towel6.png" alt="Towel Set">
+            <h3>Premium Towel</h3>
+            <p>Beige & Brown Checkered Luxury Towel</p>
+            <div class="product-price"><span class="price">₹550</span></div>
+            <button onclick="orderProduct('Premium Towel Set')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="towel">
+            <img src="./image/Towel/towel7.png" alt="Towel Set">
+            <h3>Premium Towel</h3>
+            <p>Cream & Charcoal Floral Luxury Towel</p>
+            <div class="product-price"><span class="price">₹550</span></div>
+            <button onclick="orderProduct('Premium Towel Set')">Order on WhatsApp</button>
+        </div>
+
+
+
+        <!-- BED COVERS -->
+        
+
+
+        <!-- SOFA COVERS -->
+        
+
+
+        <!-- BED RUNNERS -->
+        
+
+
+        <!-- WINTER BEDSHEETS: 18 original product images -->
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/Winter_bedsheet1.png" alt="Premium Winter Bedsheet" loading="lazy">
+            <h3>Premium Winter Bedsheet</h3>
+            <p>Blue Geometric Velvet look Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹2000</span></div>
+            <button onclick="orderProduct('Premium Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet2.png" alt="Soft Winter Bedsheet" loading="lazy">
+            <h3>Soft Winter Bedsheet</h3>
+            <p>Teal Blue Geometric Plush Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹2000</span></div>
+            <button onclick="orderProduct('Soft Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet3.png" alt="Luxury Winter Bedsheet" loading="lazy">
+            <h3>Luxury Winter Bedsheet</h3>
+            <p>Brown Floral Diamond Plush Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹2000</span></div>
+            <button onclick="orderProduct('Luxury Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet4.png" alt="Printed Winter Bedsheet" loading="lazy">
+            <h3>Printed Winter Bedsheet</h3>
+            <p>Navy Blue Floral Chevron Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹2000</span></div>
+            <button onclick="orderProduct('Printed Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet5.png" alt="Double Bed Winter Bedsheet" loading="lazy">
+            <h3>Double Bed Winter Bedsheet</h3>
+            <p>Burgundy Brown Patchwork Velvet Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹2000</span></div>
+            <button onclick="orderProduct('Double Bed Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet6.png" alt="Designer Winter Bedsheet" loading="lazy">
+            <h3>Designer Winter Bedsheet</h3>
+            <p>Maroon Geometric Hexagon Plush Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹2000</span></div>
+            <button onclick="orderProduct('Designer Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet7.png" alt="Cozy Winter Bedsheet" loading="lazy">
+            <h3>Cozy Winter Bedsheet</h3>
+            <p>Maroon Classic Checkered Plush Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹2000</span></div>
+            <button onclick="orderProduct('Cozy Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet8.png" alt="Geometric Winter Bedsheet" loading="lazy">
+            <h3>Geometric Winter Bedsheet</h3>
+            <p>Brown Floral Diamond Velvet Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹1800</span></div>
+            <button onclick="orderProduct('Geometric Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet9.png" alt="Floral Winter Bedsheet" loading="lazy">
+            <h3>Floral Winter Bedsheet</h3>
+            <p>Navy Blue Mandala Velvet Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹1400</span></div>
+            <button onclick="orderProduct('Floral Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet10.png" alt="Classic Winter Bedsheet" loading="lazy">
+            <h3>Classic Winter Bedsheet</h3>
+            <p>Navy Blue Botanical Floral Plush Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹1800</span></div>
+            <button onclick="orderProduct('Classic Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet11.png" alt="Mandala Winter Bedsheet" loading="lazy">
+            <h3>Mandala Winter Bedsheet</h3>
+            <p>Navy Blue Beige Abstract Plush Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹1800</span></div>
+            <button onclick="orderProduct('Mandala Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet12.png" alt="Abstract Winter Bedsheet" loading="lazy">
+            <h3>Abstract Winter Bedsheet</h3>
+            <p>Ivory Maroon & Blue Floral Plush Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹1800</span></div>
+            <button onclick="orderProduct('Abstract Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet13.png" alt="Printed Floral Winter Bedsheet" loading="lazy">
+            <h3>Printed Floral Winter Bedsheet</h3>
+            <p>Grey Blue Botanical Plush Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹1800</span></div>
+            <button onclick="orderProduct('Printed Floral Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet14.png" alt="Premium Pattern Winter Bedsheet" loading="lazy">
+            <h3>Premium Pattern Winter Bedsheet</h3>
+            <p>Grey Brown Abstract Geometric Plush Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹1400</span></div>
+            <button onclick="orderProduct('Premium Pattern Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet15.png" alt="Modern Winter Bedsheet" loading="lazy">
+            <h3>Modern Winter Bedsheet</h3>
+            <p>Navy Blue Cream Floral Plush Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹1400</span></div>
+            <button onclick="orderProduct('Modern Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet16.png" alt="Elegant Winter Bedsheet" loading="lazy">
+            <h3>Elegant Winter Bedsheet</h3>
+            <p>Grey Mustard Floral Plush Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹1400</span></div>
+            <button onclick="orderProduct('Elegant Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card" data-category="winter-bedsheet">
+            <img src="./image/winter_bedsheet/winter_bedsheet17.png" alt="Warm Winter Bedsheet" loading="lazy">
+            <h3>Warm Winter Bedsheet</h3>
+            <p>Beige Navy Tribal Geometric Plush Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹1400</span></div>
+            <button onclick="orderProduct('Warm Winter Bedsheet')">Order on WhatsApp</button>
+        </div>
+
+        <div class="product-card out-of-stock" data-category="winter-bedsheet">
+            <div class="product-image-wrap">
+                <img src="./image/winter_bedsheet/winter_bedsheet18.png"
+                     alt="Exclusive Winter Bedsheet" loading="lazy">
+                <span class="stock-badge">OUT OF STOCK</span>
+            </div>
+            <h3>Exclusive Winter Bedsheet</h3>
+            <p>Navy Blue Floral Grid Velvet look Winter Bedsheet Set</p>
+            <div class="product-price"><span class="price">₹1400</span></div>
+            <button class="out-stock-btn" type="button" disabled>Out of Stock</button>
+        </div>
+
+        <!-- CUSHION COVERS: add your five photos inside image/Cushion_Covers/ -->
+        <div class="product-card" data-category="cushion-cover">
+            <img src="./image/Cushion_Covers/Cushion_Covers1.png" alt="Premium Cushion Cover Set" loading="lazy">
+            <h3>Premium Cushion Cover Set</h3>
+            <p>Royal Mauve Floral Embroidered Cushion Covers – Set of 5</p>
+            <div class="product-price"><span class="price">₹600</span></div>
+            <button onclick="orderProduct('Premium Cushion Cover Set')">Order on WhatsApp</button>
+        </div>
+        <div class="product-card" data-category="cushion-cover">
+            <img src="./image/Cushion_Covers/Cushion_Covers2.png" alt="Printed Cushion Cover Set" loading="lazy">
+            <h3>Printed Cushion Cover Set</h3>
+            <p>Royal Beige & Mauve Embroidered Cushion Covers – Set of 5</p>
+            <div class="product-price"><span class="price">₹600</span></div>
+            <button onclick="orderProduct('Printed Cushion Cover Set')">Order on WhatsApp</button>
+        </div>
+        <div class="product-card" data-category="cushion-cover">
+            <img src="./image/Cushion_Covers/Cushion_Covers3.png" alt="Designer Cushion Covers" loading="lazy">
+            <h3>Designer Cushion Covers</h3>
+            <p>Royal Taupe Floral Embroidered Cushion Covers – Set of 5k</p>
+            <div class="product-price"><span class="price">₹600</span></div>
+            <button onclick="orderProduct('Designer Cushion Covers')">Order on WhatsApp</button>
+        </div>
+        <div class="product-card" data-category="cushion-cover">
+            <img src="./image/Cushion_Covers/Cushion_Covers4.png" alt="Luxury Cushion Cover Set" loading="lazy">
+            <h3>Luxury Cushion Cover Set</h3>
+            <p>Royal Teal Green Embroidered Cushion Covers – Set of 5</p>
+            <div class="product-price"><span class="price">₹600</span></div>
+            <button onclick="orderProduct('Luxury Cushion Cover Set')">Order on WhatsApp</button>
+        </div>
+        <div class="product-card" data-category="cushion-cover">
+            <img src="./image/Cushion_Covers/Cushion_Covers5.png" alt="Decorative Cushion Cover Set" loading="lazy">
+            <h3>Decorative Cushion Cover Set</h3>
+            <p>Elegant Teal Rose Embroidered Cushion Covers – Set of 5.</p>
+            <div class="product-price"><span class="price">₹600</span></div>
+            <button onclick="orderProduct('Decorative Cushion Cover Set')">Order on WhatsApp</button>
+        </div>
+
+          <div class="product-card" data-category="cushion-cover">
+            <img src="./image/Cushion_Covers/Cushion_Covers6.png" alt="Decorative Cushion Cover Set" loading="lazy">
+            <h3>Decorative Cushion Cover Set</h3>
+            <p>Royal Blue Golden Floral Embroidered Cushion Covers – Set of 5.</p>
+            <div class="product-price"><span class="price">₹600</span></div>
+            <button onclick="orderProduct('Decorative Cushion Cover Set')">Order on WhatsApp</button>
+        </div>
+
+          <div class="product-card" data-category="cushion-cover">
+            <img src="./image/Cushion_Covers/Cushion _Covers7.png" alt="Decorative Cushion Cover Set" loading="lazy">
+            <h3>Decorative Cushion Cover Set</h3>
+            <p>Royal Heritage Floral Embroidered Cushion Covers – Set of 5.</p>
+            <div class="product-price"><span class="price">₹600</span></div>
+            <button onclick="orderProduct('Decorative Cushion Cover Set')">Order on WhatsApp</button>
+        </div>
+
+          <div class="product-card" data-category="cushion-cover">
+            <img src="./image/Cushion_Covers/Cushion_Covers8.png" alt="Decorative Cushion Cover Set" loading="lazy">
+            <h3>Decorative Cushion Cover Set</h3>
+            <p>Royal Blue & Beige Floral Embroidered Cushion Covers – Set of 5.</p>
+            <div class="product-price"><span class="price">₹600</span></div>
+            <button onclick="orderProduct('Decorative Cushion Cover Set')">Order on WhatsApp</button>
+        </div>
+
+          <div class="product-card" data-category="cushion-cover">
+            <img src="./image/Cushion_Covers/Cushion_Covers9.png" alt="Decorative Cushion Cover Set" loading="lazy">
+            <h3>Decorative Cushion Cover Set</h3>
+            <p>Elegant Grey Floral Embroidered Cushion Covers – Set of 5.</p>
+            <div class="product-price"><span class="price">₹600</span></div>
+            <button onclick="orderProduct('Decorative Cushion Cover Set')">Order on WhatsApp</button>
+        </div>
+
+          <div class="product-card" data-category="cushion-cover">
+            <img src="./image/Cushion_Covers/Cushion_Covers10.png" alt="Decorative Cushion Cover Set" loading="lazy">
+            <h3>Decorative Cushion Cover Set</h3>
+            <p>Royal Navy Blue Floral Embroidered Cushion Covers – Set of 5.</p>
+            <div class="product-price"><span class="price">₹600</span></div>
+            <button onclick="orderProduct('Decorative Cushion Cover Set')">Order on WhatsApp</button>
+        </div>
+
+          <div class="product-card" data-category="cushion-cover">
+            <img src="./image/Cushion_Covers/Cushion_Covers11.png" alt="Decorative Cushion Cover Set" loading="lazy">
+            <h3>Decorative Cushion Cover Set</h3>
+            <p>Teal Blue Floral Embroidered Cushion Covers – Set of 5.</p>
+            <div class="product-price"><span class="price">₹600</span></div>
+            <button onclick="orderProduct('Decorative Cushion Cover Set')">Order on WhatsApp</button>
+        </div>
+    </div>
+</section>
+
+
+<!-- WINTER BANNER -->
+<section class="winter-banner">
+    <div>
+        <p>WINTER SPECIAL COLLECTION</p>
+        <h2>Stay Warm, Stay Cozy</h2>
+        <a href="#products" class="btn">SHOP NOW</a>
+    </div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="section about" id="about">
+
+    <div>
+        <p class="section-subtitle">ABOUT OUR BRAND</p>
+        <h2>Welcome to NK Decor</h2>
+
+        <p>
+            NK Decor brings you beautiful and comfortable home furnishing
+            products. From elegant bedsheets to cozy winter blankets,
+            we help you make every corner of your home special.
+        </p>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=700"
+         alt="Home Decor">
+
+</section>
+
+
+<!-- SERVICE HIGHLIGHTS -->
+<section class="service-highlights">
+
+    <div class="service-item">
+        <span>📦</span>
+        <h3>Shipping Support</h3>
+        <p>Delivery details available on enquiry</p>
+    </div>
+
+    <div class="service-item">
+        <span>✦</span>
+        <h3>Quality Collection</h3>
+        <p>Beautiful products for your home</p>
+    </div>
+
+    <div class="service-item">
+        <span>💬</span>
+        <h3>Customer Support</h3>
+        <p>We are happy to help you</p>
+    </div>
+
+</section>
+
+
+<!-- CONTACT / FOOTER -->
+<footer class="main-footer" id="contact">
+
+    <div class="footer-container">
+
+        <!-- HELP CUSTOMERS -->
+        <div class="footer-column">
+            <h3>HELP CUSTOMERS</h3>
+
+            <p>
+                Make your home beautiful with NK Decor.
+                Explore our premium home furnishing collection.
+            </p>
+
+            <p>
+                <strong>Store Address:</strong><br>
+                Kapil Furniture and Electronics,<br>
+                Madhugari, In Front of PNB Bank,<br>
+                Hathras, Uttar Pradesh - 204101
+            </p>
+
+            <p class="contact-detail">
+                <a href="tel:9045534580">📞 9045534580</a>
+            </p>
+
+            <p class="contact-detail">
+                <a href="mailto:nkdecor07@gmail.com">✉️ nkdecor07@gmail.com</a>
+            </p>
+
+            <p>
+                <a href="https://www.google.com/maps/dir//Kapil+Furniture+and+Electronics,+Madhugari+in+frount+of+PNB+bank,+Hathras,+Uttar+Pradesh+204101/@27.6044141,78.053376,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x39749babce3f1d3b:0x9bb088106047e057!2m2!1d78.0459541!2d27.5946291"
+                   target="_blank" rel="noopener">
+                    Show on Google Maps →
+                </a>
+            </p>
+        </div>
+
+
+        <!-- SHOP CATEGORIES -->
+        <div class="footer-column">
+            <h3>SHOP CATEGORIES</h3>
+
+            <a href="#categories">Towels</a>
+            <a href="#categories">Winter Blankets</a>
+            <a href="#products">Cushion Covers</a>
+        </div>
+
+
+        <!-- INFORMATION -->
+        <div class="footer-column">
+            <h3>INFORMATION</h3>
+
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#contact">Shipping Information</a>
+            <a href="#contact">Return Policy</a>
+            <a href="#contact">Privacy Policy</a>
+        </div>
+
+
+        <!-- CONNECT WITH US -->
+        <div class="footer-column">
+            <h3>CONNECT WITH US</h3>
+
+            <p>
+                Follow NK Decor on Instagram to explore
+                our latest home furnishing collections.
+            </p>
+
+            <a href="https://www.instagram.com/nkde.cor?hvrq=MTl3cWN4Mmh4ZGh0MA=="
+               target="_blank" rel="noopener" class="connect-btn">
+                Follow Us on Instagram
+            </a>
+
+            <a href="https://wa.me/919045534580?text=Hello%20NK%20Decor!%20I%20want%20to%20know%20more%20about%20your%20products."
+               target="_blank" rel="noopener" class="connect-btn">
+                Chat on WhatsApp
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom">
+        <p>© 2026 NK Decor. All Rights Reserved.</p>
+        <p>Designed with ❤️ for Beautiful Homes</p>
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
